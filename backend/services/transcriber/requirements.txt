@@ -1,0 +1,22 @@
+# Core
+pydantic>=2.6
+python-dotenv>=1.0   # config.py loads backend/.env directly
+
+# Transcription + diarization
+# NOTE: whisperx pulls in torch, torchaudio, faster-whisper, and pyannote.audio.
+# For GPU use, install a torch build matching your CUDA version FIRST
+# (see https://pytorch.org/get-started/locally/), then install whisperx.
+# Pinned to a major version, not >=3.1.1. WhisperX makes breaking API changes
+# in minor releases - 3.8 renamed DiarizationPipeline's `use_auth_token` kwarg
+# to `token`, so an unpinned install silently picked up a version the code
+# could not call. transcribe.py tracks the 3.8 API.
+whisperx>=3.8,<4
+
+# Download sources
+requests>=2.31
+gdown>=5.1        # Google Drive
+yt-dlp>=2024.4.9  # generic fallback (Dropbox links, Vimeo, etc.)
+
+# ffmpeg is a system binary, not a pip package:
+#   Ubuntu/Debian: apt-get install ffmpeg
+#   macOS:         brew install ffmpeg

@@ -1,0 +1,22 @@
+# API
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+
+# Database
+sqlalchemy>=2.0
+alembic>=1.13          # schema migrations — see backend/migrations/
+psycopg2-binary>=2.9   # PostgreSQL driver
+
+# Job queue
+celery>=5.3
+redis>=5.0
+
+# LLM providers (install whichever LLM_PROVIDER you're using; both listed for convenience)
+google-generativeai>=0.5   # Gemini
+anthropic>=0.25            # Claude
+
+python-dotenv>=1.0
+
+# Also install the transcription pipeline's own dependencies:
+#   pip install -r services/transcriber/requirements.txt
